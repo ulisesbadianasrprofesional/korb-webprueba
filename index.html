@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Körb Steel</title>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.korb.png" type="image/png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Modo Oscuro por Defecto */
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --bg-secondary: #1a1a1a;
+            --accent-steel: #b8b8b8;
+            --text-primary: #f5f5f5;
+            --text-muted: #888888;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(8, 8, 8, 0.9);
+            --hero-overlay: rgba(8, 8, 8, 0.65);
+            --hero-btn-bg: rgba(8, 8, 8, 0.3);
+            --hover-border: rgba(255, 255, 255, 0.3);
+            --mini-btn-bg: rgba(0, 0, 0, 0.6);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body.light-theme {
+            /* Modo Claro */
+            --bg-deep: #f8f9fa;
+            --bg-card: #ffffff;
+            --bg-secondary: #f0f1f3;
+            --accent-steel: #555555;
+            --text-primary: #111111;
+            --text-muted: #666666;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --header-bg: rgba(255, 255, 255, 0.92);
+            --hero-overlay: rgba(255, 255, 255, 0.4);
+            --hero-btn-bg: rgba(255, 255, 255, 0.6);
+            --hover-border: rgba(0, 0, 0, 0.35);
+            --mini-btn-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4, .editorial-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 32px;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-fallback {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .social-icon-nav {
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon-nav:hover {
+            color: var(--text-primary);
+        }
+
+        /* Botón Modo Claro / Oscuro */
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--text-primary);
+            background: rgba(128, 128, 128, 0.1);
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--text-primary);
+            color: var(--bg-deep);
+        }
+
+        /* --- HERO SLIDER --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 1rem;
+        }
+
+        .hero-bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+        }
+
+        .hero-bg-slide.active {
+            opacity: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--hero-overlay);
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            z-index: 3;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .hero-btn {
+            display: inline-block;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.9rem 2.2rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            transition: var(--transition);
+            background: var(--hero-btn-bg);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-deep);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+
+        .section-header span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* --- COLECCIÓN --- */
+        .collection-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .col-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .col-card:hover {
+            border-color: var(--hover-border);
+            transform: translateY(-4px);
+        }
+
+        .col-card-img {
+            height: 240px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.6s ease;
+        }
+
+        .col-card:hover .col-card-img {
+            transform: scale(1.03);
+        }
+
+        .col-card-body {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            background: var(--bg-card);
+        }
+
+        .col-card-body h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .btn-ver-mas {
+            display: inline-block;
+            align-self: flex-start;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .col-card:hover .btn-ver-mas {
+            background: var(--text-primary);
+            color: var(--bg-deep);
+        }
+
+        /* --- SOBRE KÖRB --- */
+        .about-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .about-content h2 {
+            font-size: 2.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- OBRAS & INTEGRACIÓN --- */
+        .works-container {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            height: 520px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .work-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .work-slide.active {
+            opacity: 1;
+        }
+
+        .work-overlay {
+            width: 100%;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(8,8,8,0.92) 15%, rgba(8,8,8,0.4) 70%, transparent);
+            color: #ffffff;
+        }
+
+        .work-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .work-overlay p {
+            color: #b8b8b8;
+            font-size: 0.9rem;
+        }
+
+        .slider-progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--text-primary);
+            width: 0%;
+            z-index: 20;
+            transition: width 0.1s linear;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 25;
+        }
+
+        .slider-counter {
+            font-size: 0.85rem;
+            color: #ffffff;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .slider-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .slider-btn {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover {
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* --- VIDEO INSTITUCIONAL --- */
+        .video-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 500px;
+            background: #000;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- PROYECTOS ESPECIALES --- */
+        .custom-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .custom-content h2 {
+            font-size: 2.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .custom-content p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .custom-slider-wrapper {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .custom-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .custom-slide.active {
+            opacity: 1;
+        }
+
+        .custom-caption {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            color: #ffffff;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        .custom-slider-btns {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.3rem;
+            z-index: 25;
+        }
+
+        .custom-mini-btn {
+            background: var(--mini-btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 26px;
+            height: 26px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .custom-mini-btn:hover {
+            border-color: var(--text-primary);
+        }
+
+        .custom-cta {
+            display: inline-block;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .custom-cta:hover {
+            background: var(--text-primary);
+            color: var(--bg-deep);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 5rem 2rem 3rem 2rem;
+            background: var(--bg-deep);
+            transition: background 0.4s ease;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            align-items: center;
+        }
+
+        /* --- BOTÓN FLOTANTE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            background-color: #25d366;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+            color: #ffffff;
+        }
+
+        @media (max-width: 968px) {
+            .collection-cards-grid, .about-section, .custom-section, .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .about-section, .custom-section {
+                padding: 3rem 1.5rem;
+            }
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 52px;
+                height: 52px;
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo-wrapper">
+                <img id="navLogo" src="LOGO.KORB.PNG" alt="Körb Steel" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="logo-fallback" style="display:none;">Körb Steel</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#coleccion" class="smooth-scroll-link">Colección</a></li>
+                <li><a href="#sobre-korb" class="smooth-scroll-link">Sobre Körb</a></li>
+                <li><a href="#obras" class="smooth-scroll-link">Obras & Integración</a></li>
+                <li><a href="#medida" class="smooth-scroll-link">Proyectos Especiales</a></li>
+                <li><a href="#catalogos" class="smooth-scroll-link">Catálogos</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+                    <i class="far fa-sun" id="themeIcon"></i>
+                </button>
+                <a href="https://www.instagram.com/korbsteeldesign/" target="_blank" class="social-icon-nav" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/KorbSteelDesignArgentina/" target="_blank" class="social-icon-nav" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/5491153358737?text=Hola,%20deseo%20solicitar%20asesoramiento%20y%20presupuesto." target="_blank" class="nav-cta">Cotización</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg-slide active" style="background-image: url('hero-bg-1.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('hero-bg-2.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('hero-bg-3.jpg');"></div>
+        
+        <div class="hero-content">
+            <p class="hero-subtitle">En Körb creemos en la idea</p>
+            <h1>INNOVACIÓN—DISEÑO—VANGUARDIA </h1>
+            <a href="#coleccion" class="hero-btn smooth-scroll-link">Descubrir colección</a>
+        </div>
+    </section>
+
+    <!-- COLECCIÓN -->
+    <section id="coleccion">
+        <div class="section-header">
+            <h2>Colección 26/27</h2>
+            <span>Vanguardia en Acero</span>
+        </div>
+
+        <div class="collection-cards-grid">
+            <!-- Grupo 1: Lavatorios de Apoyo -->
+            <a href="lavatorios-de-apoyo.html" class="col-card">
+                <div class="col-card-img" style="background-image: url('col-apoyo.jpg');"></div>
+                <div class="col-card-body">
+                    <h3>Lavatorios de Apoyo</h3>
+                    <span class="btn-ver-mas">Ver Todo</span>
+                </div>
+            </a>
+
+            <!-- Grupo 2: Lavatorios de Pie -->
+            <a href="lavatorios-de-pie.html" class="col-card">
+                <div class="col-card-img" style="background-image: url('col-pie.jpg');"></div>
+                <div class="col-card-body">
+                    <h3>Lavatorios de Pie</h3>
+                    <span class="btn-ver-mas">Ver Todo</span>
+                </div>
+            </a>
+
+            <!-- Grupo 3: Lavatorios de Pared y Encastre -->
+            <a href="coleccion-LAVATORIOS-PARED-ENCASTRE.html" class="col-card">
+                <div class="col-card-img" style="background-image: url('col-pared.jpg');"></div>
+                <div class="col-card-body">
+                    <h3>Lavatorios de Pared y Encastre</h3>
+                    <span class="btn-ver-mas">Ver Todo</span>
+                </div>
+            </a>
+
+            <!-- Grupo 4: Baño / Sanitarios -->
+            <a href="sanitarios.html" class="col-card">
+                <div class="col-card-img" style="background-image: url('col-sanitarios.jpg');"></div>
+                <div class="col-card-body">
+                    <h3>Baño / Sanitarios</h3>
+                    <span class="btn-ver-mas">Ver Todo</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SOBRE KÖRB -->
+    <section id="sobre-korb">
+        <div class="about-section">
+            <div class="about-content">
+                <h2>Manifiesto & Identidad</h2>
+                <p>En Körb Steel concebimos el acero inoxidable como un medio de expresión arquitectónica de culto. Cada pieza es desarrollada para trascender las modas temporales, combinando aleaciones nobles AISI 304 y 316L con terminaciones artesanales impecables.</p>
+                <p>Nuestra planta industrial materializa proyectos de alta complejidad para estudios de arquitectura y diseñadores que buscan redefinir el espacio contemporáneo.</p>
+            </div>
+            <div>
+                <img src="about-img.jpg" alt="Sobre Körb" style="width: 100%; height: 380px; object-fit: cover; border: 1px solid var(--border-color);">
+            </div>
+        </div>
+    </section>
+
+    <!-- OBRAS & INTEGRACIÓN -->
+    <section id="obras" style="padding-bottom: 2rem;">
+        <div class="section-header">
+            <h2>Obras & Integración</h2>
+            <span>Proyectos Icónicos</span>
+        </div>
+
+        <div class="works-container" id="worksSlider" title="Hacer clic para pausar / reanudar">
+            <div class="slider-progress-bar" id="worksProgressBar"></div>
+            
+            <div class="work-slide active" style="background-image: url('obra-1.jpg');">
+                <div class="work-overlay">
+                    <h3>CASA AIRE</h3>
+                    <p>ESTUDIO 87 arquitectura.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-2.jpg');">
+                <div class="work-overlay">
+                    <h3>FABRIC SUSHI DRAGÓN BLANCO</h3>
+                    <p>ESTUDIO Peirano-Benitez.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-3.jpg');">
+                <div class="work-overlay">
+                    <h3>ARCHI CLUB BA</h3>
+                    <p>Lavatorios de diseño exclusivo para antebaño común.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-4.jpg');">
+                <div class="work-overlay">
+                    <h3>HELADERIA LOS ARCOS</h3>
+                    <p>Lavatorios de pie Fassbinder integrados en el antebaño del salón.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-5.jpg');">
+                <div class="work-overlay">
+                    <h3>QUICHETO BIS</h3>
+                    <p>Atelier Industrial Studio</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-6.jpg');">
+                <div class="work-overlay">
+                    <h3>HOTEL GARDEN PLAZA Y LOS NARANJOS RESTO BAR</h3>
+                    <p>Equipamiento integral ubicado en San Miguel de Tucumán, Tucumán.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-7.jpg');">
+                <div class="work-overlay">
+                    <h3>BARRIO TERRALAGOS|Canning Bs. As.</h3>
+                    <p>Lavatorios de apoyo para residencias del barrio.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-8.jpg');">
+                <div class="work-overlay">
+                    <h3>Rodrigo Dinelli Arquitectura</h3>
+                    <p>Ubicado en Barra da Tijuca- Rio de Janeiro. </p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-9.jpg');">
+                <div class="work-overlay">
+                    <h3>CARAMELO Buenos Aires</h3>
+                    <p>ESTUDIO Peirano-Benitez.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-10.jpg');">
+                <div class="work-overlay">
+                    <h3>ARTHAUS|CENTRO DE CREACIÓN CONTEMPORÁNEA</h3>
+                    <p>Arquitecto Mauro Bernardini</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-11.jpg');">
+                <div class="work-overlay">
+                    <h3>RESTO BAR INVERNADERO</h3>
+                    <p>Baño para clientes ubicado en Recoleta, CABA.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-12.jpg');">
+                <div class="work-overlay">
+                    <h3>HIERRO BODEGÓN|PALERMO</h3>
+                    <p>Lavatorios de pie Hauser con exterior dorado para baños principales.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-13.jpg');">
+                <div class="work-overlay">
+                    <h3>EDEMOL|CASA DE GRAN HERMANO 2015</h3>
+                    <p>Lavatorios de apoyo Lang Mond para integrar el baño común de la casa.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-14.jpg');">
+                <div class="work-overlay">
+                    <h3>POLKA|PRODUCCIÓN “ EL LOBO” EL TRECE</h3>
+                    <p>Lavatorios Fassbinder para baño de oficina.</p>
+                </div>
+            </div>
+            <div class="work-slide" style="background-image: url('obra-15.jpg');">
+                <div class="work-overlay">
+                    <h3>NANO CAFÉ</h3>
+                    <p>Pacto Estudio</p>
+                </div>
+            </div>
+
+            <!-- Controles y Numeración dentro de Obras & Integración -->
+            <div class="slider-controls">
+                <span class="slider-counter" id="slideCounter">1 / 15</span>
+                <div class="slider-btns">
+                    <button class="slider-btn" id="prevSlide" aria-label="Anterior"><i class="fas fa-arrow-left"></i></button>
+                    <button class="slider-btn" id="nextSlide" aria-label="Siguiente"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="catalogo-obras-korb.pdf" target="_blank" rel="noopener noreferrer" class="custom-cta" style="background-color: #ff8c00; border-color: #ff8c00; color: #000000; font-weight: 600;" onclick="descargarPDF('catalogo-obras-korb.pdf', 'Catalogo-Obras-Korb-Steel.pdf')">Descargar Catálogo de Obras (PDF)</a>
+        </div>
+    </section>
+
+    <!-- VIDEO INSTITUCIONAL -->
+    <section class="video-section">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Experiencia & Detalle</h2>
+        <div class="video-container">
+            <video autoplay muted loop playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta video HTML5.
+            </video>
+        </div>
+    </section>
+
+    <!-- PROYECTOS ESPECIALES -->
+    <section id="medida">
+        <div class="custom-section">
+            <div class="custom-content">
+                <h2>¿Tenés una idea para tu obra?</h2>
+                <p>Materializamos la visión de arquitectos y diseñadores. Desarrollamos piezas personalizadas en acero inoxidable bajo exigentes estándares de diseño, formas y acabados únicos para proyectos que exigen distinción absoluta.</p>
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;">
+                    <a href="https://wa.me/5491153358737?text=Hola,%20tengo%20un%20proyecto%20personalizado%20y%20me%20gustaría%20charlar%20con%20un%20asesor." target="_blank" class="custom-cta">Iniciar Proyecto a Medida</a>
+                    <a href="catalogo-proyectos-especiales-korb.pdf" target="_blank" rel="noopener noreferrer" class="custom-cta" style="background-color: #ff8c00; border-color: #ff8c00; color: #000000; font-weight: 600;" onclick="descargarPDF('catalogo-proyectos-especiales-korb.pdf', 'Catalogo-Proyectos-Especiales-Korb-Steel.pdf')">Descargar Catálogo Proyectos en acero (PDF)</a>
+                </div>
+            </div>
+            
+            <div class="custom-slider-wrapper" id="customSlider" title="Hacer clic para pausar / reanudar">
+                <div class="custom-slider-btns">
+                    <button class="custom-mini-btn" id="customPrev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="custom-mini-btn" id="customNext" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="slider-progress-bar" id="customProgressBar" style="top:0;"></div>
+                
+                <div class="custom-slide active" style="background-image: url('custom-1.jpg');">
+                    <div class="custom-caption">Mingitorios de diseño para Caramelo Buenos Aires</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Cesto Papelero con Cenicero Integrado.jpg');">
+                    <div class="custom-caption">Cesto Papelero con Cenicero Integrado</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Mesa ratona minimalista.jpg');">
+                    <div class="custom-caption">Mesa ratona minimalista</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Ducha exterior doble.jpg');">
+                    <div class="custom-caption">Ducha exterior doble</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Mesa de diseño Minimalista.jpg');">
+                    <div class="custom-caption">Mesa de diseño</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Banco de diseño Minimalista.jpg');">
+                    <div class="custom-caption">Banco de diseño</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('custom-7.jpg');">
+                    <div class="custom-caption">Mingitorios de diseño para Fabric Sushi Dragon Blanco</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('Lavatorio Thea con vanitory personalizado.jpg');">
+                    <div class="custom-caption">Lavatorio Thea con vanitory personalizado</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('custom-9.jpg');">
+                    <div class="custom-caption">Bañeras para Deportistas</div>
+                </div>
+                <div class="custom-slide" style="background-image: url('cocina integral acero inoxidable.jpg');">
+                    <div class="custom-caption">Cocinas integrales & islas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGOS -->
+    <section id="catalogos" style="text-align: center; border-top: 1px solid var(--border-color); padding-top: 5rem;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Catálogos</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Descargá especificaciones técnicas detalladas y plantas de nuestros productos.</p>
+        <a href="catalogo-2026-2027-korb.pdf" target="_blank" rel="noopener noreferrer" class="custom-cta" style="background-color: #ff8c00; border-color: #ff8c00; color: #000000; font-weight: 600;" onclick="descargarPDF('catalogo-2026-2027-korb.pdf', 'Catalogo-Korb-Steel-2026-2027.pdf')">Descargar Catálogo 2026/27 (PDF)</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#inicio" class="logo-wrapper" style="margin-bottom: 1rem; display: inline-block;">
+                    <img id="footerLogo" src="LOGO.KORB.PNG" alt="Körb Steel" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="logo-fallback" style="display:none; font-size: 1.1rem;">Körb Steel</span>
+                </a>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Piezas en acero inoxidable para proyectos arquitectónicos que redefinen el espacio.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#coleccion" class="smooth-scroll-link">Colección</a></li>
+                    <li><a href="#sobre-korb" class="smooth-scroll-link">Sobre Körb</a></li>
+                    <li><a href="#obras" class="smooth-scroll-link">Obras</a></li>
+                    <li><a href="#medida" class="smooth-scroll-link">Proyectos Especiales</a></li>
+                    <li><a href="#catalogos" class="smooth-scroll-link">Catálogos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://wa.me/5491153358737" target="_blank">WhatsApp Ventas</a></li>
+                    <li><a href="mailto:info@korbsteel.com">info@korbsteel.com</a></li>
+                    <li><a href="https://share.google/ff5mCjiME3bVdW43I" target="_blank" style="color: var(--accent-steel); text-decoration: underline;">Planta Lanús</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Redes</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/korbsteeldesign/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="https://www.facebook.com/KorbSteelDesignArgentina/" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/company/korbsteel/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Körb Steel. Todos los derechos reservados. Created By Ulises Badia Nasr.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/5491153358737?text=Hola,%20deseo%20hacer%20una%20consulta%20sobre%20Körb%20Steel." class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Script de Interactividad -->
+    <script>
+        // --- GESTIÓN DE TEMA CLARO / OSCURO Y CAMBIO DE LOGOS ---
+        const LOGO_DARK_MODE = 'LOGO.KORB.PNG';      // Logo para fondo negro (modo por default)
+        const LOGO_LIGHT_MODE = 'LOGO.KORB.LIGHT.PNG'; // Logo para fondo blanco
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const navLogo = document.getElementById('navLogo');
+        const footerLogo = document.getElementById('footerLogo');
+
+        // Por default inicia en modo negro (oscuro)
+        let isLightMode = false;
+
+        function updateThemeUI() {
+            if (isLightMode) {
+                document.body.classList.add('light-theme');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                if (navLogo) navLogo.src = LOGO_LIGHT_MODE;
+                if (footerLogo) footerLogo.src = LOGO_LIGHT_MODE;
+            } else {
+                document.body.classList.remove('light-theme');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                if (navLogo) navLogo.src = LOGO_DARK_MODE;
+                if (footerLogo) footerLogo.src = LOGO_DARK_MODE;
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            isLightMode = !isLightMode;
+            updateThemeUI();
+        });
+
+        // --- SMOOTH SCROLL ---
+        document.querySelectorAll('.smooth-scroll-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const startPosition = window.pageYOffset;
+                    const distance = targetPosition - startPosition;
+                    let duration = 1000;
+                    let start = null;
+
+                    function animation(currentTime) {
+                        if (start === null) start = currentTime;
+                        let timeElapsed = currentTime - start;
+                        let run = easeInOutQuad(timeElapsed, startPosition, distance, duration);
+                        window.scrollTo(0, run);
+                        if (timeElapsed < duration) {
+                            requestAnimationFrame(animation);
+                        }
+                    }
+
+                    function easeInOutQuad(t, b, c, d) {
+                        t /= d / 2;
+                        if (t < 1) return c / 2 * t * t + b;
+                        t--;
+                        return -c / 2 * (t * (t - 2) - 1) + b;
+                    }
+
+                    requestAnimationFrame(animation);
+                }
+            });
+        });
+
+        // --- HERO SLIDER ---
+        const heroSlides = document.querySelectorAll('.hero-bg-slide');
+        let currentHero = 0;
+        if (heroSlides.length > 0) {
+            setInterval(() => {
+                heroSlides[currentHero].classList.remove('active');
+                currentHero = (currentHero + 1) % heroSlides.length;
+                heroSlides[currentHero].classList.add('active');
+            }, 5000);
+        }
+
+        // --- OBRAS & INTEGRACIÓN SLIDER ---
+        const workSlides = document.querySelectorAll('.work-slide');
+        const workCounter = document.getElementById('slideCounter');
+        const workProgressBar = document.getElementById('worksProgressBar');
+        const worksContainer = document.getElementById('worksSlider');
+        let currentWork = 0;
+        let workInterval;
+        let workProgressInterval;
+        let workPaused = false;
+        const slideTime = 5000;
+
+        function showWorkSlide(index) {
+            workSlides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+            if (workCounter) {
+                workCounter.textContent = `${index + 1} / ${workSlides.length}`;
+            }
+            if (workProgressBar) {
+                workProgressBar.style.width = '0%';
+            }
+        }
+
+        function startWorkTimer() {
+            let width = 0;
+            let startTime = Date.now();
+            
+            clearInterval(workProgressInterval);
+            clearInterval(workInterval);
+
+            workProgressInterval = setInterval(() => {
+                if (!workPaused) {
+                    let elapsed = Date.now() - startTime;
+                    width = (elapsed / slideTime) * 100;
+                    if(width >= 100) width = 100;
+                    if (workProgressBar) workProgressBar.style.width = width + '%';
+                }
+            }, 50);
+
+            workInterval = setInterval(() => {
+                if (!workPaused) {
+                    currentWork = (currentWork + 1) % workSlides.length;
+                    showWorkSlide(currentWork);
+                    startTime = Date.now();
+                }
+            }, slideTime);
+        }
+
+        if (worksContainer && workSlides.length > 0) {
+            showWorkSlide(0);
+
+            worksContainer.addEventListener('click', () => {
+                workPaused = !workPaused;
+            });
+
+            const nextBtn = document.getElementById('nextSlide');
+            const prevBtn = document.getElementById('prevSlide');
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentWork = (currentWork + 1) % workSlides.length;
+                    showWorkSlide(currentWork);
+                    startWorkTimer();
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentWork = (currentWork - 1 + workSlides.length) % workSlides.length;
+                    showWorkSlide(currentWork);
+                    startWorkTimer();
+                });
+            }
+
+            startWorkTimer();
+        }
+
+        // --- PROYECTOS ESPECIALES SLIDER ---
+        const customSlides = document.querySelectorAll('.custom-slide');
+        const customProgressBar = document.getElementById('customProgressBar');
+        const customContainer = document.getElementById('customSlider');
+        let currentCustom = 0;
+        let customInterval;
+        let customProgressInterval;
+        let customPaused = false;
+        const customSlideTime = 4000;
+
+        function showCustomSlide(index) {
+            customSlides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+            if (customProgressBar) customProgressBar.style.width = '0%';
+        }
+
+        function startCustomTimer() {
+            let width = 0;
+            let startTime = Date.now();
+
+            clearInterval(customProgressInterval);
+            clearInterval(customInterval);
+
+            customProgressInterval = setInterval(() => {
+                if (!customPaused) {
+                    let elapsed = Date.now() - startTime;
+                    width = (elapsed / customSlideTime) * 100;
+                    if(width >= 100) width = 100;
+                    if (customProgressBar) customProgressBar.style.width = width + '%';
+                }
+            }, 50);
+
+            customInterval = setInterval(() => {
+                if (!customPaused) {
+                    currentCustom = (currentCustom + 1) % customSlides.length;
+                    showCustomSlide(currentCustom);
+                    startTime = Date.now();
+                }
+            }, customSlideTime);
+        }
+
+        if (customContainer && customSlides.length > 0) {
+            showCustomSlide(0);
+
+            customContainer.addEventListener('click', () => {
+                customPaused = !customPaused;
+            });
+
+            const customNext = document.getElementById('customNext');
+            const customPrev = document.getElementById('customPrev');
+
+            if (customNext) {
+                customNext.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentCustom = (currentCustom + 1) % customSlides.length;
+                    showCustomSlide(currentCustom);
+                    startCustomTimer();
+                });
+            }
+
+            if (customPrev) {
+                customPrev.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentCustom = (currentCustom - 1 + customSlides.length) % customSlides.length;
+                    showCustomSlide(currentCustom);
+                    startCustomTimer();
+                });
+            }
+
+            startCustomTimer();
+        }
+        // --- ABRIR EN PESTAÑA NUEVA SIN CERRAR LA ACTUAL + DESCARGA DIRECTA ---
+        function abrirYDescargarPDF(event, rutaArchivo, nombreDescarga) {
+            event.preventDefault();
+
+            // 1. Abre el PDF en una pestaña nueva (mantiene abierta la web de Körb)
+            window.open(rutaArchivo, '_blank', 'noopener,noreferrer');
+
+            // 2. Descarga el archivo en segundo plano sin tocar la pestaña actual
+            fetch(rutaArchivo)
+                .then(response => response.blob())
+                .then(blob => {
+                    const urlBlob = window.URL.createObjectURL(blob);
+                    const enlaceTemporal = document.createElement('a');
+                    enlaceTemporal.href = urlBlob;
+                    enlaceTemporal.download = nombreDescarga;
+                    document.body.appendChild(enlaceTemporal);
+                    enlaceTemporal.click();
+                    document.body.removeChild(enlaceTemporal);
+                    window.URL.revokeObjectURL(urlBlob);
+                })
+                .catch(() => {
+                    // Si lo estás probando con doble clic directo desde la carpeta (file:///),
+                    // evita que el navegador pise la pestaña actual.
+                });
+        }
+    </script>
+</body>
+</html>
